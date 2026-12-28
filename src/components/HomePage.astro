@@ -1,8 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import { loadHome } from '../lib/home-data';
 import { homeUi, italianSeo, tr, type Lang } from '../i18n/home';
+import heroPhoto from '../assets/hero-overhead-kick.jpg';
 
 interface Props {
   lang: Lang;
@@ -40,6 +42,7 @@ function fmt(n: number, digits?: number) {
   return lang === 'it' ? rendered.replace('.', ',') : rendered;
 }
 
+const heroAlt = tr(lang, 'Olly Robinson mid-air overhead kick, yellow ball above him');
 const itSeo = lang === 'it' ? italianSeo(profileData) : null;
 const description = itSeo
   ? itSeo.homeDescription
@@ -101,102 +104,114 @@ const [firstName, lastName] = profileData.name.split(' ');
   })} />
 
   <!-- HERO -->
-  <section class="relative min-h-[85vh] sm:min-h-screen flex items-center pitch-pattern overflow-hidden">
-    <!-- Dramatic diagonal accent -->
-    <div class="absolute inset-0 bg-gradient-to-br from-pitch via-pitch-light/50 to-transparent"></div>
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gold/5 to-transparent"></div>
-    
-    <!-- Hero background image -->
-    <div class="absolute right-0 top-0 w-1/2 h-full hidden lg:block">
-      <img src={`${BASE}photos/bicycle-kick.jpg`} alt={tr(lang, 'Olly Robinson bicycle kick in a match')} class="w-full h-full object-cover object-center opacity-20 mask-gradient" width="1280" height="1280" fetchpriority="high" />
-      <div class="absolute inset-0 bg-gradient-to-r from-pitch via-pitch/80 to-transparent"></div>
-    </div>
-    <!-- Giant shirt number -->
-    <div class="absolute -right-20 top-1/2 -translate-y-1/2 font-['Oswald'] text-[40rem] font-bold text-white/[0.02] leading-none select-none hidden lg:block">9</div>
-
+  <section class="hero-banner relative overflow-hidden bg-pitch">
     <Nav current="home" lang={lang} />
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 pt-20 sm:pt-32 pb-16 sm:pb-20 w-full">
-      <div class="grid lg:grid-cols-[1fr_auto] gap-12 items-end">
-        <div>
-          <div class="flex items-center gap-3 mb-6">
-            <div class="h-px w-12 bg-gold"></div>
-            <span class="font-['Oswald'] text-xs uppercase tracking-[0.3em] text-gold">{position}</span>
-          </div>
-          
-          <h1 class="font-['Oswald'] text-7xl sm:text-8xl lg:text-9xl font-bold uppercase leading-[0.85] tracking-tight mb-4">
-            <span class="text-cream">{firstName}</span><br>
-            <span class="gold-shimmer">{lastName}</span>
-          </h1>
-
-          <div class="flex items-center gap-4 mb-6">
-            <a href={profileData.socials.instagram} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="Instagram">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            </a>
-            <a href={profileData.socials.x} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="X">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            {profileData.socials.youtube && (
-              <a href={profileData.socials.youtube} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="YouTube">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              </a>
-            )}
-          </div>
-
-          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-muted mb-8">
-            <span>🎂 {ui.dobLine(monthLabel, dobYear, age)}</span>
-            <span>📏 {profileData.height} / {profileData.weight}</span>
-            <span>🦶 {foot}</span>
-            <span>📍 {profileData.location}</span>
-            <span>🇬🇧🇮🇹 {nationality}</span>
-          </div>
-
-          <p class="text-lg text-cream/80 font-light max-w-xl leading-relaxed italic border-l-2 border-gold/50 pl-5">
-            "<span class="text-gold font-medium not-italic">{fmt(careerStats.goals)} {ui.goalsWord}</span> + <span class="text-gold font-medium not-italic">{fmt(careerStats.assists)} {ui.assistsWord}</span> {ui.quoteTail(careerStats.apps, age)}"
-          </p>
-          <p class="text-xs text-cream-muted mt-2 pl-5 ml-0.5">
-            {seasonRangeLabel}
-          </p>
-        </div>
-
-        <!-- Hero stat cards -->
-        <div>
-          <p class="text-xs text-cream-muted/50 uppercase tracking-widest mb-2 text-right">{seasonRangeLabel}</p>
-          <div class="grid grid-cols-2 gap-3 lg:gap-4">
-          <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-5 text-center">
-            <div class="font-['Oswald'] text-4xl lg:text-5xl font-bold text-gold">{fmt(careerStats.goals)}</div>
-            <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.goals}</div>
-          </div>
-          <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-5 text-center">
-            <div class="font-['Oswald'] text-4xl lg:text-5xl font-bold text-cream">{fmt(careerStats.assists)}</div>
-            <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.assists}</div>
-          </div>
-          <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-5 text-center">
-            <div class="font-['Oswald'] text-4xl lg:text-5xl font-bold text-cream">{fmt(careerStats.apps)}</div>
-            <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.apps}</div>
-          </div>
-          <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-5 text-center">
-            <div class="font-['Oswald'] text-4xl lg:text-5xl font-bold text-amber">{fmt(careerStats.gaPerGame)}</div>
-            <div class="text-xs text-cream-muted uppercase tracking-widest mt-1 cursor-help" title={ui.gaTooltip}>{ui.ga}</div>
-          </div>
-        </div>
-        <!-- Season range label -->
-        <p class="text-xs text-cream-muted/60 uppercase tracking-widest mt-3 text-center">
-          {ui.seasonCount(seasonCount)} &middot; {seasonRangeLabel} &middot; <a href="#seasons" class="underline underline-offset-2 hover:text-cream-muted transition-colors">{ui.viewHistory}</a>
-        </p>
-        </div>
+    <div class="lg:grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:min-h-screen">
+      <!-- Action photo: stacked banner on small screens, full-height panel on desktop -->
+      <div class="hero-media relative h-[48vh] min-h-[280px] sm:h-[52vh] lg:order-2 lg:h-auto lg:min-h-screen">
+        <Picture
+          src={heroPhoto}
+          alt={heroAlt}
+          widths={[640, 960, 1280, 1600, 2048]}
+          sizes="(min-width: 1024px) 61vw, 100vw"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          pictureAttributes={{ class: 'absolute inset-0 block h-full w-full' }}
+          class="hero-photo absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="hero-photo-polish pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-photo-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none font-['Oswald'] text-[28rem] font-bold leading-none text-white/[0.06] lg:block" aria-hidden="true">9</div>
       </div>
 
-      <div class="mt-12 flex items-center gap-4 text-cream-muted">
-        <span class="text-xs uppercase tracking-widest">{ui.currentClubs}</span>
-        <div class="h-px flex-1 bg-pitch-line"></div>
-        {profileData.current_clubs.map((club, idx) => (
-          <>
-            {clubLogos[club] && <img src={clubLogos[club]} alt="" class="w-6 h-6 object-contain" width="24" height="24" />}
-            <span class="font-['Oswald'] text-sm text-cream">{club}</span>
-            {idx < profileData.current_clubs.length - 1 && <span class="text-pitch-line">·</span>}
-          </>
-        ))}
+      <div class="hero-copy pitch-pattern relative z-10 flex items-center">
+        <div class="w-full px-6 pb-14 pt-8 sm:px-10 sm:pb-16 sm:pt-10 lg:px-10 lg:pb-10 lg:pt-24 xl:px-12">
+          <div class="grid gap-7 items-end">
+            <div>
+              <div class="flex items-center gap-3 mb-6">
+                <div class="h-px w-12 bg-gold"></div>
+                <span class="font-['Oswald'] text-xs uppercase tracking-[0.3em] text-gold">{position}</span>
+              </div>
+
+              <h1 class="font-['Oswald'] text-6xl sm:text-7xl lg:text-6xl xl:text-7xl font-bold uppercase leading-[0.85] tracking-tight mb-4">
+                <span class="text-cream">{firstName}</span><br>
+                <span class="gold-shimmer">{lastName}</span>
+              </h1>
+
+              <div class="flex items-center gap-4 mb-6">
+                <a href={profileData.socials.instagram} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="Instagram">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href={profileData.socials.x} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="X">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                {profileData.socials.youtube && (
+                  <a href={profileData.socials.youtube} target="_blank" rel="noopener noreferrer" class="text-cream-muted hover:text-gold transition-colors" aria-label="YouTube">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                )}
+              </div>
+
+              <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream-muted mb-6">
+                <span>🎂 {ui.dobLine(monthLabel, dobYear, age)}</span>
+                <span>📏 {profileData.height} / {profileData.weight}</span>
+                <span>🦶 {foot}</span>
+                <span>📍 {profileData.location}</span>
+                <span>🇬🇧🇮🇹 {nationality}</span>
+              </div>
+
+              <p class="text-lg text-cream/80 font-light max-w-xl leading-relaxed italic border-l-2 border-gold/50 pl-5">
+                "<span class="text-gold font-medium not-italic">{fmt(careerStats.goals)} {ui.goalsWord}</span> + <span class="text-gold font-medium not-italic">{fmt(careerStats.assists)} {ui.assistsWord}</span> {ui.quoteTail(careerStats.apps, age)}"
+              </p>
+              <p class="text-xs text-cream-muted mt-2 pl-5 ml-0.5">
+                {seasonRangeLabel}
+              </p>
+            </div>
+
+            <!-- Hero stat cards -->
+            <div>
+              <p class="text-xs text-cream-muted/50 uppercase tracking-widest mb-2">{seasonRangeLabel}</p>
+              <div class="grid grid-cols-2 gap-3 lg:gap-4">
+                <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-4 text-center">
+                  <div class="font-['Oswald'] text-4xl xl:text-5xl font-bold text-gold">{fmt(careerStats.goals)}</div>
+                  <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.goals}</div>
+                </div>
+                <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-4 text-center">
+                  <div class="font-['Oswald'] text-4xl xl:text-5xl font-bold text-cream">{fmt(careerStats.assists)}</div>
+                  <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.assists}</div>
+                </div>
+                <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-4 text-center">
+                  <div class="font-['Oswald'] text-4xl xl:text-5xl font-bold text-cream">{fmt(careerStats.apps)}</div>
+                  <div class="text-xs text-cream-muted uppercase tracking-widest mt-1">{ui.apps}</div>
+                </div>
+                <div class="bg-surface-elevated/80 backdrop-blur border border-pitch-line rounded-sm p-4 text-center">
+                  <div class="font-['Oswald'] text-4xl xl:text-5xl font-bold text-amber">{fmt(careerStats.gaPerGame)}</div>
+                  <div class="text-xs text-cream-muted uppercase tracking-widest mt-1 cursor-help" title={ui.gaTooltip}>{ui.ga}</div>
+                </div>
+              </div>
+              <p class="text-xs text-cream-muted/60 uppercase tracking-widest mt-3 text-center">
+                {ui.seasonCount(seasonCount)} &middot; {seasonRangeLabel} &middot; <a href="#seasons" class="underline underline-offset-2 hover:text-cream-muted transition-colors">{ui.viewHistory}</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3 text-cream-muted lg:mt-7">
+            <span class="text-xs uppercase tracking-widest">{ui.currentClubs}</span>
+            <div class="h-px flex-1 bg-pitch-line"></div>
+            {profileData.current_clubs.map((club, idx) => (
+              <>
+                {clubLogos[club] && <img src={clubLogos[club]} alt="" class="w-6 h-6 object-contain" width="24" height="24" />}
+                <span class="font-['Oswald'] text-sm text-cream">{club}</span>
+                {idx < profileData.current_clubs.length - 1 && <span class="text-pitch-line">·</span>}
+              </>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>

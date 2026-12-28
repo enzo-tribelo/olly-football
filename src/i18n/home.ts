@@ -39,6 +39,7 @@ const itText: Record<string, string> = {
   'Academy step-up to U18': 'Passaggio all’Under 18',
 
   'Olly Robinson bicycle kick in a match': 'Rovesciata di Olly Robinson in partita',
+  'Olly Robinson mid-air overhead kick, yellow ball above him': 'Olly Robinson in rovesciata a mezz\'aria, con il pallone giallo sopra di lui',
   'Bicycle kick — match': 'Rovesciata in partita',
   'Bath City U18 vs Cirencester': 'Bath City U18 contro Cirencester',
   'Number 9 — Bath City': 'Numero 9 — Bath City',
